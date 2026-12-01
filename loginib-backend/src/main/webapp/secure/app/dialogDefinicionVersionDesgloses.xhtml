@@ -127,6 +127,15 @@
 				}
 			 }
 
+			 function ocultarContextMenu() {
+			  ['mainCm'].forEach(function(widget) {
+				  var menu = PF(widget);
+				  if (menu &amp;&amp; menu.isVisible()) {
+					  menu.hide();
+				  }
+			  });
+		  }
+
 			$(document).ready(function() {
 				/* NO SE PUEDE HACER FOCUS EN UN ELEMENTO QUE NO ES SELECCIONABLE **/
 				document.querySelector('#dialogDefinicionVersionDesgloses\\:nif').focus();
@@ -205,13 +214,6 @@
 							<p:inputText id="fechaCreacion" styleClass="w95"  readonly="true" value="#{dialogDefinicionVersionDesgloses.desglose.fechaCreacion}" />
 						</div>
 					</div>
-					<p:contextMenu id="mainCm" widgetVar="mainCm">
-		       			<p:menuitem value="#{msg['botones.copiar']}" icon="pi pi-clipboard" styleClass="w90" id="mnuCopyMain"  process="@this :dialogDefinicionVersionDesgloses:auxCopiar" update="growlDialog" />
-				    </p:contextMenu>
-				    <pe:clipboard id="clipContextCopyMain" trigger="mnuCopyMain" action="copy" target="auxCopiar">
-						<p:ajax event="success" listener="#{dialogDefinicionVersionDesgloses.copiadoCorr}" process="@this" update="@this growlDialog"/>
-		            	<p:ajax event="error" listener="#{dialogDefinicionVersionDesgloses.copiadoErr}" update="@this growlDialog"/>
-		        	</pe:clipboard>
 				</p:outputPanel>
 		  	 <p:outputPanel styleClass="botonera">
 		     	<p:toolbar>
@@ -222,6 +224,13 @@
 					</f:facet>
 				</p:toolbar>
 		    </p:outputPanel>
+					<p:contextMenu id="mainCm" widgetVar="mainCm" styleClass="context-menu">
+		       			<p:menuitem value="#{msg['botones.copiar']}" icon="pi pi-copy" styleClass="w90" id="mnuCopyMain"  process="@this :dialogDefinicionVersionDesgloses:auxCopiar" update="growlDialog" />
+				    </p:contextMenu>
+				    <pe:clipboard id="clipContextCopyMain" trigger="mnuCopyMain" action="copy" target="auxCopiar" onsuccess="ocultarContextMenu();" onerror="ocultarContextMenu();">
+						<p:ajax event="success" listener="#{dialogDefinicionVersionDesgloses.copiadoCorr}" process="@this" update="@this growlDialog"/>
+		            	<p:ajax event="error" listener="#{dialogDefinicionVersionDesgloses.copiadoErr}" update="@this growlDialog"/>
+		        	</pe:clipboard>
 		    <p:inputText id="auxCopiar" value="#{dialogDefinicionVersionDesgloses.portapapeles}" style="padding:0px; opacity:0; width: 1px; height:1px; cursor:default;"/>
 	</h:form>
 	<h:outputScript library="js" name="common.js" />

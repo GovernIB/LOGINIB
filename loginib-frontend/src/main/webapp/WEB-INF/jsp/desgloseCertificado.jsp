@@ -106,12 +106,12 @@
 
 				         		<div>
 				         			<span class="lib-desglose-cert-head"></b><fmt:message key="datosCertificado.qaaPeticion"/>:</span>
-									<span class="lib-desglose-cert-data"><c:out value="${qaaPeticion}"/></span>
+									<span class="lib-desglose-cert-data"><fmt:message key="datosCertificado.qaa.${qaaPeticion}"/></span>
 				         		</div>
 
 				         		<div>
 				         			<span class="lib-desglose-cert-head"></b><fmt:message key="datosCertificado.qaaAutenticacion"/>:</span>
-									<span class="lib-desglose-cert-data"><c:out value="${qaaAutenticacion}"/></span>
+									<span class="lib-desglose-cert-data"><fmt:message key="datosCertificado.qaa.${qaaAutenticacion}"/></span>
 				         		</div>
 
 				         		<div>

@@ -58,4 +58,10 @@ public final class RParamApp {
 		this.valor = valor;
 	}
 
+
+	@Override
+	public String toString() {
+		return "{\"propiedad\":\"" + (propiedad != null ? propiedad.replace("\"", "\\\"") : "") +
+				"\",\"valor\":\"" + (valor != null ? valor.replace("\"", "\\\"") : "") + "\"}";
+	}
 }

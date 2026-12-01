@@ -32,15 +32,15 @@ public final class RLoginParams {
 
 	/**
 	 * Metodos autenticacion clave (separados por ;). Valores:
-	 * ANONIMO;CLAVE_CERTIFICADO;CLAVE_PIN;CLAVE_PERMANENTE;CLAVE_MOVIL;CLIENTCERT;USUARIO_PASSWORD.
+	 * ANONIMO;CLAVE_CERTIFICADO;CLAVE_PERMANENTE;CLAVE_MOVIL;CLIENTCERT;USUARIO_PASSWORD.
 	 */
-	@ApiModelProperty(value = "Metodos autenticacion clave (separados por ;). Valores: ANONIMO;CLAVE_CERTIFICADO;CLAVE_PIN;CLAVE_PERMANENTE;CLAVE_MOVIL;CLIENTCERT;USUARIO_PASSWORD", required = true)
+	@ApiModelProperty(value = "Metodos autenticacion clave (separados por ;). Valores: ANONIMO;CLAVE_CERTIFICADO;CLAVE_PERMANENTE;CLAVE_MOVIL;CLIENTCERT;USUARIO_PASSWORD", required = true)
 	private String metodosAutenticacion;
 
 	/**
-	 * Nivel autenticacion: 1 (Bajo), 2 (Medio) y 3 (Alto).
+	 * Nivel de seguridad eIDAS: 1 (Bajo), 2 (Sustancial) y 3 (Alto).
 	 */
-	@ApiModelProperty(value = "Nivel autenticacion: 1 (Bajo), 2 (Medio) y 3 (Alto).", required = false)
+	@ApiModelProperty(value = "Nivel de seguridad eIDAS: 1 (Bajo), 2 (Sustancial) y 3 (Alto).", required = false)
 	private Integer qaa;
 
 	/**
@@ -262,4 +262,23 @@ public final class RLoginParams {
 		this.paramsApp = paramsApp;
 	}
 
+
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("{");
+		sb.append("\"aplicacion\":\"").append(aplicacion).append("\",");
+		sb.append("\"auditar\":").append(auditar).append(",");
+		sb.append("\"entidad\":\"").append(entidad).append("\",");
+		sb.append("\"forzarAutenticacion\":").append(forzarAutenticacion).append(",");
+		sb.append("\"idioma\":\"").append(idioma).append("\",");
+		sb.append("\"inicioClaveAutomatico\":").append(inicioClaveAutomatico).append(",");
+		sb.append("\"metodosAutenticacion\":\"").append(metodosAutenticacion).append("\",");
+		sb.append("\"paramsApp\":").append(paramsApp != null ? paramsApp.toString() : "null").append("\",");
+		sb.append("\"qaa\":").append(qaa).append(",");
+		sb.append("\"urlCallback\":\"").append(urlCallback).append("\",");
+		sb.append("\"urlCallbackError\":\"").append(urlCallbackError);
+		sb.append("}");
+		return sb.toString();
+	}
 }

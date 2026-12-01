@@ -1,9 +1,10 @@
 package es.caib.loginib.frontend.procesos;
 
 import javax.annotation.Resource;
+import javax.servlet.ServletContext;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import es.caib.loginib.core.api.service.SystemService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -13,9 +14,13 @@ import org.springframework.stereotype.Service;
 @Service
 public final class PurgaProcess {
 
-    /** Log. */
-    @SuppressWarnings("unused")
-    private static Logger log = LoggerFactory.getLogger(PurgaProcess.class);
+    /** Servlet context. */
+    @Autowired
+    private ServletContext servletContext;
+
+    /** System service. */
+    @Autowired
+    private SystemService systemService;
 
     /** Tarea asincrona. */
     @Resource(name = "purgaAsyncTask")
@@ -24,7 +29,9 @@ public final class PurgaProcess {
     /** Process. */
     @Scheduled(cron = "${procesos.purga.cron}")
     public void process() {
-        purgaAsyncTask.doTask();
+        if (UtilProcess.checkMaestro("purga", servletContext, systemService)) {
+            purgaAsyncTask.doTask();
+        }
     }
 
 }

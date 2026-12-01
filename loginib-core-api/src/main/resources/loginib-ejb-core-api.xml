@@ -17,6 +17,11 @@
 
 	<!-- JBoss 7  -->
 	<jee:local-slsb
+			id="systemService"
+			jndi-name="java:app/loginib-core/SystemServiceBean"
+			business-interface="es.caib.loginib.core.api.service.SystemService"/>
+
+	<jee:local-slsb
 			id="loginService"
 			jndi-name="java:app/loginib-core/LoginServiceBean"
 			business-interface="es.caib.loginib.core.api.service.LoginService"/>

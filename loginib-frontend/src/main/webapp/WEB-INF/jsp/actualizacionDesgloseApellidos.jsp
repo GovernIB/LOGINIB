@@ -32,8 +32,6 @@
 
 	<div id="imc-contenidor" class="imc-contenidor">
 
-	<!--Comment-->
-
 		<div class="imc-contingut" id="imc-contingut">
 			<div class="imc--c">
 

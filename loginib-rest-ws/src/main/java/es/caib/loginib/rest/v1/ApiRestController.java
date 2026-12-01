@@ -5,6 +5,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -39,6 +41,9 @@ import io.swagger.annotations.ApiOperation;
 @Api(value = "v1", produces = "application/json")
 public class ApiRestController {
 
+	/** Log. */
+	private static final Logger log = LoggerFactory.getLogger(ApiRestController.class);
+
 	/** Servicio negocio. */
 	@Autowired
 	private LoginService loginService;
@@ -53,6 +58,10 @@ public class ApiRestController {
 	public String login(@RequestBody(required = false) final RLoginParams parametros) {
 
 		final Map<String, String> params = getParams(parametros.getParamsApp());
+
+		// Se comenta el log de los parametros hasta decidir como implementarlo finalmente
+		// log.info("Json enviado a loginib: " + parametros);
+
 		// Creamos sesion
 		final String idSesion = loginService.iniciarSesionLogin(parametros.getEntidad(), parametros.getUrlCallback(),
 				parametros.getUrlCallbackError(), parametros.getIdioma(),

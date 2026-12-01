@@ -23,13 +23,13 @@ public final class RDatosAutenticacion {
 	 * Metodo autenticacion.
 	 *
 	 */
-	@ApiModelProperty(value = "Metodo autenticacion (Valores: ANONIMO;CLAVE_CERTIFICADO;CLAVE_PIN;CLAVE_PERMANENTE;CLAVE_MOVIL;CLIENTCERT;USUARIO_PASSWORD)", required = true)
+	@ApiModelProperty(value = "Metodo autenticacion (Valores: ANONIMO;CLAVE_CERTIFICADO;CLAVE_PERMANENTE;CLAVE_MOVIL;CLIENTCERT;USUARIO_PASSWORD)", required = true)
 	private String metodoAutenticacion;
 
 	/**
 	 * QAA.
 	 */
-	@ApiModelProperty(value = "QAA (Débil:0 / Bajo:1 / Medio: 2 / Alto: 3)", required = true)
+	@ApiModelProperty(value = "Nivel de seguridad eIDAS (No previsto:0 / Bajo:1 / Sustancial: 2 / Alto: 3)", required = true)
 	private String qaa;
 
 	/**
